@@ -636,6 +636,9 @@
 
         try {
           tg.sendData(rawPayload);
+          cart = [];
+          updateCartBadge();
+          document.getElementById("cartModal").classList.remove("open");
         } catch (err) {
           notifyUser("Ошибка отправки: " + (err?.message || String(err)));
         }
