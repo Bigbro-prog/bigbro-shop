@@ -5,27 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Catalog Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style .cart-item,
-.cart-item *,
-.product-card,
-.product-card *,
-.calc-box,
-.calc-box *,
-.breakdown,
-.breakdown *,
-.summary,
-.summary * {
-  color: #f3f4f6 !important;
-}
-
-.cart-item .muted,
-.cart-item small,
-.product-card .muted,
-.product-card small,
-.calc-box .muted,
-.calc-box small {
-  color: #9ca3af !important;
-}>
+  <style>
     :root {
       --bg: var(--tg-theme-bg-color, #121212);
       --sec-bg: var(--tg-theme-secondary-bg-color, #1e1e22);
@@ -261,31 +241,67 @@
       font-size: 12px;
       cursor: pointer;
     }
-  input,
-textarea,
-select {
-  background-color: #ffffff !important;
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
-  caret-color: #111827 !important;
-  border: 1px solid #d1d5db !important;
-}
 
-input::placeholder,
-textarea::placeholder {
-  color: #6b7280 !important;
-  -webkit-text-fill-color: #6b7280 !important;
-  opacity: 1 !important;
-}
+    .card,
+    .card *,
+    .cart-item,
+    .cart-item *,
+    .breakdown,
+    .breakdown *,
+    .modal,
+    .modal *,
+    .size-btn:not(.active) {
+      color: #f3f4f6 !important;
+    }
 
-input:focus,
-textarea:focus,
-select:focus {
-  background-color: #ffffff !important;
-  color: #111827 !important;
-  -webkit-text-fill-color: #111827 !important;
-  outline: 2px solid #2563eb !important;
-}</style>
+    .card .brand,
+    .card .sku,
+    .card .muted,
+    .card small,
+    .cart-item .muted,
+    .cart-item small,
+    .breakdown .muted,
+    .breakdown small {
+      color: #9ca3af !important;
+    }
+
+    .remove-link {
+      color: #ff6b6b !important;
+    }
+
+    .primary-btn,
+    .cart-btn,
+    .chip.active,
+    .size-btn.active {
+      color: #ffffff !important;
+    }
+
+    input,
+    textarea,
+    select {
+      background-color: #ffffff !important;
+      color: #111827 !important;
+      -webkit-text-fill-color: #111827 !important;
+      caret-color: #111827 !important;
+      border: 1px solid #d1d5db !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6b7280 !important;
+      -webkit-text-fill-color: #6b7280 !important;
+      opacity: 1 !important;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      background-color: #ffffff !important;
+      color: #111827 !important;
+      -webkit-text-fill-color: #111827 !important;
+      outline: 2px solid #2563eb !important;
+    }
+  </style>
 </head>
 <body>
   <div class="topbar">
