@@ -333,9 +333,19 @@
   </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    function notifyUser(msg) {
+      if (tg && typeof tg.showAlert === "function") {
+        tg.showAlert(msg);
+      } else {
+        alert(msg);
+      }
+    }
 
     const PRICING = {
       cnyRate: 13.8,
@@ -528,7 +538,7 @@
           });
           updateCartBadge();
           modal.classList.remove("open");
-          tg.HapticFeedback?.notificationOccurred("success");
+          tg?.HapticFeedback?.notificationOccurred("success");
         };
       }
 
@@ -543,7 +553,7 @@
     function openCartModal() {
       const modal = document.getElementById("cartModal");
       const content = document.getElementById("cartModalContent");
-      const tgUser = tg.initDataUnsafe?.user || {};
+      const tgUser = tg?.initDataUnsafe?.user || {};
       const defaultName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ");
 
       if (!cart.length) {
@@ -577,7 +587,7 @@
         <input id="custAddress" class="field" type="text" placeholder="Город и удобный ПВЗ (СДЭК / Boxberry)" />
         <input id="custComment" class="field" type="text" placeholder="Комментарий (необязательно)" />
 
-        <button id="submitOrderBtn" class="primary-btn">Отправить заявку менеджеру</button>
+        <button id="submitOrderBtn" type="button" class="primary-btn">Отправить заявку менеджеру</button>
       `;
 
       content.querySelectorAll(".remove-link").forEach(btn => {
@@ -595,7 +605,7 @@
         const comment = document.getElementById("custComment").value.trim();
 
         if (!name || !phone || !address) {
-          tg.showAlert("Заполните имя, телефон и адрес доставки.");
+          notifyUser("Заполните имя, телефон и адрес доставки.");
           return;
         }
 
@@ -606,14 +616,32 @@
             phone,
             address,
             comment,
-            tg_id: tgUser.id || null,
-            tg_username: tgUser.username || null
+            tg_id: tgUser?.id ?? null,
+            tg_username: tgUser?.username ?? null
           },
           items: cart,
           total_rub: sumRub
         };
 
-        tg.sendData(JSON.stringify(payload));
+        const rawPayload = JSON.stringify(payload);
+        if (new TextEncoder().encode(rawPayload).length > 4096) {
+          notifyUser("Слишком большой заказ для отправки. Уменьшите количество позиций или комментарий.");
+          return;
+        }
+
+        if (!tg || typeof tg.sendData !== "function") {
+          notifyUser("Откройте каталог через кнопку в боте Telegram @bigbro_sneakers_bot.");
+          return;
+        }
+
+        try {
+          tg.sendData(rawPayload);
+          setTimeout(() => {
+            notifyUser("Если окно не закрылось автоматически, откройте каталог именно через нижнюю кнопку клавиатуры в чате с @bigbro_sneakers_bot (а не через кнопку Menu или прямую ссылку).");
+          }, 800);
+        } catch (err) {
+          notifyUser("Ошибка отправки: " + (err?.message || String(err)));
+        }
       };
 
       modal.classList.add("open");
@@ -632,3 +660,4 @@
   </script>
 </body>
 </html>
+       
